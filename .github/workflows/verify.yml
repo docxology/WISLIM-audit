@@ -11,13 +11,17 @@ permissions:
 jobs:
   register:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.14", "3.15"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
       - name: Verify source, claims, register, and tests
-        run: make verify
+        run: make verify PYTHON=python
 
   oph-quotes:
     runs-on: ubuntu-latest
