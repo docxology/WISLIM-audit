@@ -9,3 +9,12 @@
 - Preserve the file identities and source locators recorded in
   [source provenance](../evidence/provenance.md). Check quotation wording against
   the cited source and identify paraphrases in the surrounding prose.
+- The [issue index](audit/README.md) and its Markdown observations are generated.
+  Update the canonical register and run `make register`.
+- The [OPH/LFDI review tracker](reviews/oph-lfdi-57/README.md) indexes the
+  generated topic pages. Update the [review model](../reviews/oph-lfdi-57/model/review.json)
+  and run `make review` to refresh the tracker and both copies of each topic.
+  Preserve the received review’s attribution and distinguish its claims from the
+  audit’s assessment. Use `make verify` to check the generated records.
+- The [archive index](archive/README.md) describes historical documentation
+  and its coverage.

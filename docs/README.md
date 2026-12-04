@@ -16,5 +16,5 @@ paper. Individual findings are recorded as observations with stable IDs.
 The [source provenance](../evidence/provenance.md) identifies the immutable PDF
 and text extraction. Original analytical notes, evidence files, and external
 review records remain at their source and archive paths to preserve existing
-citations and register links. The [historical workflow review](archive/workflowz-review.md)
-records an earlier inspection with a narrower scope.
+citations and register links. The [documentation archive](archive/README.md)
+indexes the historical Workflowz review and describes its coverage.
