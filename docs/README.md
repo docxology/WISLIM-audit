@@ -9,6 +9,7 @@ paper. Individual findings are recorded as observations with stable IDs.
   the evidence ledgers. The [glossary](glossary.md) defines terms used in the audit.
 - [Issue register](audit/README.md) lists the generated observations.
 - [External review index](reviews.md) lists the separate review records.
+- [Command and evidence interfaces](api/README.md) describes the validator, generators, and mirrors.
 - [Local verification](reproducibility.md) covers checksums, line numbering,
   register validation, and tests.
 - [Build the manuscript](manuscript-build.md) covers PDF and HTML.
