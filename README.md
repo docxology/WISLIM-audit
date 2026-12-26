@@ -22,3 +22,7 @@ matrix covers 3.14 and 3.15. The [verification guide](docs/reproducibility.md)
 explains the evidence checks.
 The [license](LICENSE) covers the audit text. The
 [source provenance](evidence/provenance.md) records the audited work’s own terms.
+
+## Citation and license
+
+Cite this audit using [CITATION.cff](CITATION.cff). The audit text is released under CC-BY-4.0 (see [LICENSE](LICENSE)); code and scripts follow the repository license terms recorded in the citation metadata. Test commands and validation evidence are in [docs/verification.md](docs/verification.md).

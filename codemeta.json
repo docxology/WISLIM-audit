@@ -1,0 +1,17 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "WISLIM-audit",
+  "description": "An independent textual audit of David Wishengrad\u2019s Life is Most Important in Life is The Most Important Truth in Life, version 2.0.1, dated 4 February 2026. The contributors examine what the published argument establishes and what evidence would be needed for its stronger conclus",
+  "version": "0.1.0",
+  "license": "https://spdx.org/licenses/CC-BY-4.0",
+  "codeRepository": "https://github.com/docxology/WISLIM-audit",
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Daniel Ari",
+      "familyName": "Friedman"
+    }
+  ],
+  "dateCreated": "2026-12-26"
+}
