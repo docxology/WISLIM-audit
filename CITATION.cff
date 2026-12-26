@@ -1,5 +1,6 @@
 cff-version: 1.2.0
 title: "WISLIM-audit: critical edition and red-team audit"
+version: "0.1.0"
 message: "If you use this audit, cite it together with the audited work."
 type: software
 authors:

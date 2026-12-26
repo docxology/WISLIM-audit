@@ -19,3 +19,18 @@ render:
     pdf: true
     html: true
     slides: false
+
+# Canonical ordered section list for the docxology public-repository standard
+# and scripts/render_manuscript.py.
+files:
+  - "00_abstract.md"
+  - "01_method.md"
+  - "02_inference.md"
+  - "03_evidence.md"
+  - "04_limits.md"
+  - "99_references.md"
+
+publication:
+  repository_url: "https://github.com/docxology/WISLIM-audit"
+  release_status: "unreleased"
+  license: "CC-BY-4.0"
