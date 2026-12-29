@@ -1,7 +1,7 @@
 paper:
   title: "A Source-Bound Audit of WISLIM v2.0.1"
   subtitle: "Argument, evidence, and scope"
-  version: "0.1.0"
+  version: "2026.12.29"
 
 authors:
   - name: "WISLIM-audit contributors"

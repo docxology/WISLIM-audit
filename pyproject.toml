@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "wislim-audit"
-version = "0.1.0"
+version = "2026.12.29"
 description = "Critical audit and red-team analysis of the WISLIM paper"
 license = {text = "CC-BY-4.0"}
 authors = [{name = "WISLIM-audit contributors"}]
