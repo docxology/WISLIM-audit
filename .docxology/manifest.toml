@@ -3,6 +3,5 @@ repo_id = "WISLIM-audit"
 repo_name = "WISLIM-audit"
 owner = ""
 orcid = ""
-hum_lab_project = ""
 tags = []
 license_note = ""
