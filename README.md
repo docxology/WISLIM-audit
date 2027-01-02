@@ -14,11 +14,12 @@ Start with the [documentation](docs/README.md) or the
 contains 66 records under `docs/audit/`. Each is an audit observation, not a required fix.
 The archived source extraction has 13,255 newline-delimited lines.
 
-Run `make verify` with Python 3.11 or later to check the local source, model
+Package installation requires Python 3.14 or later. From a source checkout,
+run `make verify` with stock Python 3.11 or later to check the local source, model
 records, generated registers, and tests. The `.python-version` file selects
 Python 3.15 for compatible version managers. You can choose the interpreter
 directly with `make verify PYTHON=python3.15`. The GitHub Actions verification
-matrix covers 3.14 and 3.15. The [verification guide](docs/reproducibility.md)
+matrix covers 3.11, 3.14 and 3.15. The [verification guide](docs/reproducibility.md)
 explains the evidence checks.
 The [license](LICENSE) covers the audit text. The
 [source provenance](evidence/provenance.md) records the audited work’s own terms.

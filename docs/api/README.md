@@ -36,3 +36,8 @@ separate Template checkout.
   repository separate from local manuscript and verification workflows.
 
 [Source provenance](../../evidence/provenance.md) · [External review records](../reviews/README.md)
+
+The [option index](options.md) records the declared arguments for each
+local check. Regenerate with `python scripts/build_api_docs.py --write`.
+Run `python scripts/build_api_docs.py --check` to compare with the parsers
+without running the commands or accessing an upstream checkout.

@@ -1,15 +1,15 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=84,<85"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "wislim-audit"
 version = "2026.12.29"
 description = "Critical audit and red-team analysis of the WISLIM paper"
-license = {text = "CC-BY-4.0"}
+license = "CC-BY-4.0"
 authors = [{name = "WISLIM-audit contributors"}]
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.14"
 dependencies = []
 
 [project.urls]
@@ -18,3 +18,13 @@ Repository = "https://github.com/docxology/WISLIM-audit"
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+
+# This is a checkout-based audit with no importable distribution.
+[tool.setuptools]
+packages = []
+
+[dependency-groups]
+compliance = ["pytest>=9.2,<10", "pyyaml>=6.0.5,<7"]
+
+[tool.uv.dependency-groups]
+compliance = {requires-python = ">=3.14"}
