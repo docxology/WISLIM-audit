@@ -10,7 +10,9 @@ dependencies first as described in the README or `docs/guides/getting-started.md
 python -m unittest discover -s tests -v
 python scripts/check_versioning.py --root .
 python scripts/render_manuscript.py --root . --validate-only
-# API docs are curated in docs/api/index.md
+python scripts/build_api_docs.py --check
+python scripts/render_manuscript.py --root . --formats md,html
+python scripts/render_manuscript.py --root . --check
 python -m pytest --noconftest tests/test_repository_standard.py -q
 ```
 

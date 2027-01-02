@@ -20,6 +20,12 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # actions/setup-python@v7.1.0
         with:
           python-version: ${{ matrix.python-version }}
+      - name: Install package on supported interpreters
+        if: matrix.python-version != '3.11'
+        run: |
+          python -m pip install uv==0.14.0
+          uv lock --check
+          uv pip install --system .
       - name: Verify source, claims, register, and tests
         run: make verify PYTHON=python
 
@@ -38,7 +44,7 @@ jobs:
             README.md
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # actions/setup-python@v7.1.0
         with:
-          python-version: "3.12"
+          python-version: "3.15"
       - name: Fetch the release the review was sent against
         run: git -C .oph fetch --depth=1 --filter=blob:none origin fcc2dd173d4f48763cd0bf7cc1739751eca3b96d
       - name: Verify OPH quotations at the pinned commit
@@ -53,12 +59,21 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # actions/setup-python@v7.1.0
         with:
-          python-version: "3.12"
+          python-version: "3.15"
       - name: Install compliance tooling
-        run: python -m pip install pytest pyyaml
+        run: |
+          python -m pip install uv==0.14.0
+          uv sync --locked --only-group compliance
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+      - name: Check documented CLI options
+        run: python scripts/build_api_docs.py --check
       - name: Check version consistency
         run: python scripts/check_versioning.py --root .
       - name: Validate manuscript sources
         run: python scripts/render_manuscript.py --root . --validate-only
+      - name: Render and verify the audit manuscript
+        run: |
+          python scripts/render_manuscript.py --root . --formats md,html
+          python scripts/render_manuscript.py --root . --check
       - name: Run repository-standard tests
         run: python -m pytest --noconftest tests/test_repository_standard.py -q

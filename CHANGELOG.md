@@ -6,6 +6,10 @@ All notable changes to `WISLIM-audit` are documented here. The format follows
 
 ## [Unreleased]
 
+- Require Python 3.14 for package installation.
+- Lock the separate manuscript tooling and verify CLI options and rendered
+  output in CI while retaining stock Python 3.11 validation.
+
 ## [2026.12.29] (planned)
 
 ### Changed

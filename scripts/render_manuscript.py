@@ -287,31 +287,45 @@ def check(root: Path, output_dir: Path | None = None) -> list[dict[str, object]]
         return checks
     manifest: dict[str, Any] = raw_manifest
     base = root / MANUSCRIPT_DIR
+    if any(c["status"] == "fail" for c in checks):
+        return checks
+    config = yaml.safe_load((base / "config.yaml").read_bytes())
+    for key, filename in (("config", "config.yaml"), ("bibliography", "references.bib")):
+        checks.append(_check(
+            f"manuscript.render.{key}",
+            manifest.get(key) == _sha256(base / filename),
+            filename,
+        ))
     raw_sources = manifest.get("sources")
     sources: dict[str, str] = raw_sources if isinstance(raw_sources, dict) else {}
     stale = [
         name
-        for name, digest in sources.items()
+        for name in config["files"]
+        for digest in [sources.get(name)]
         if not (base / name).is_file() or _sha256(base / name) != digest
     ]
     checks.append(
         _check(
             "manuscript.render.sources",
-            not stale,
+            not stale and set(sources) == set(config["files"]),
             ", ".join(stale) or "sources match manifest",
         )
     )
     raw_outputs = manifest.get("outputs")
     outputs: dict[str, str] = raw_outputs if isinstance(raw_outputs, dict) else {}
+    expected = {"_combined_manuscript.md"}
+    if "html" in manifest.get("formats", []):
+        expected.add("manuscript.html")
     bad = [
         name
-        for name, digest in outputs.items()
+        for name in expected
+        for digest in [outputs.get(name)]
         if not (out / name).is_file() or _sha256(out / name) != digest
     ]
     checks.append(
         _check(
             "manuscript.render.outputs",
-            not bad,
+            not bad and set(outputs) == expected,
             ", ".join(bad) or "outputs match manifest",
         )
     )
